@@ -288,7 +288,7 @@ h1 em, h2 em { font-style: normal; color: var(--acc); }
   .tile-dynamic { grid-column: span 4; }
   .tile-robots { grid-column: span 5; }
   .tile-print, .tile-dynamic, .tile-robots { min-height: 310px; }
-  .tile-branding { grid-column: span 12; min-height: 200px; }
+  .tile-branding, .tile-metal, .tile-repair { grid-column: span 4; min-height: 310px; }
 }
 
 .tile-signs, .pv-signs { background: linear-gradient(160deg, #13225A 0%, #070D26 78%); }

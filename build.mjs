@@ -11,7 +11,8 @@ import assist from "./content/assistant.mjs";
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(ROOT, "docs");
 const LANGS = ["ru", "en", "th"];
-const PAGES = ["index", "signs", "letters", "led", "print", "dynamic", "robots", "branding"];
+const PAGES = ["index", "signs", "letters", "led", "print", "dynamic", "robots", "branding", "metal", "repair"];
+const MENU_ONLY = new Set(["metal", "repair"]); // в строку шапки не помещаются: есть в раскрывающемся меню, каталоге и подвале
 const COLORS = { warm: "#ffd9a8", white: "#eaf2ff", orange: "#ff9a3d", blue: "#4d8dff", red: "#ff4d4d", green: "#46e08a" };
 
 const content = {};
@@ -78,7 +79,7 @@ function stage(L, id, modes, labels, legend, withNotes, auto) {
 
 // Картинки направлений — кинематографичные кадры
 const photo = (name) => `<div class="vis vis-photo" aria-hidden="true"><img src="../assets/img/${name}.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></div>`;
-const VIS = { signs: photo("t-signs"), letters: photo("t-letters"), led: photo("t-led"), print: photo("t-print"), dynamic: photo("t-dynamic"), robots: photo("r-row"), branding: photo("t-branding") };
+const VIS = { signs: photo("t-signs"), letters: photo("t-letters"), led: photo("t-led"), print: photo("t-print"), dynamic: photo("t-dynamic"), robots: photo("r-row"), branding: photo("t-branding"), metal: photo("t-metal"), repair: photo("t-repair") };
 const ARROW = () => `<i class="btn-arrow">${icon("arrow-up-right")}</i>`;
 
 function secHead(s, extra = "") {
@@ -466,10 +467,29 @@ ${body}
 
 // ---------- Каркас страницы ----------
 
+// Счётчики посещений: номера в site.config.mjs; только на своём домене, чтобы просмотры на компьютере не портили статистику
+function counters() {
+  const ga = cfg.ga4Id ? `var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=${cfg.ga4Id}";document.head.append(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","${cfg.ga4Id}");` : "";
+  const cl = cfg.clarityId ? `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${cfg.clarityId}");` : "";
+  return ga || cl ? `<script>if(location.hostname.endsWith("${cfg.domain}")){${ga}${cl}}</script>` : "";
+}
+
+// Карточка компании для Google: только то, что уже написано на сайте
+function business(L) {
+  const data = {
+    "@context": "https://schema.org", "@type": "LocalBusiness", "@id": `${cfg.baseUrl}#bst`, name: "BST Phuket",
+    url: `${cfg.baseUrl}${L.lang}/index.html`, telephone: `+${cfg.phoneE164}`, image: `${cfg.baseUrl}assets/img/og.png`, logo: `${cfg.baseUrl}assets/img/logo.png`,
+    description: L.pages.index.description, address: { "@type": "PostalAddress", addressLocality: "Chalong", addressRegion: "Phuket", addressCountry: "TH" },
+    areaServed: "Phuket", sameAs: [cfg.instagram, cfg.facebook, cfg.youtube, cfg.tiktok].filter(Boolean),
+    makesOffer: PAGES.slice(1).map((k) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: L.ui.nav[k], url: `${cfg.baseUrl}${L.lang}/${k}.html` } }))
+  };
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+}
+
 function page(L, key, ver) {
   const p = L.pages[key];
   const file = `${key}.html`;
-  const nav = (cls) => PAGES.slice(1).map((k) =>
+  const nav = (cls, all) => PAGES.slice(1).filter((k) => all || !MENU_ONLY.has(k)).map((k) =>
     `<a${cls ? ` class="${cls}"` : ""} href="${k}.html"${k === key ? ` aria-current="page"` : ""}>${esc(L.ui.nav[k])}</a>`).join("");
   // Раскрывающееся меню показывает всё дерево из документа заказчика: раздел и его подпункты
   const subs = (k) => L.pages[k].sections.flatMap((x) => x.type === "duo"
@@ -505,6 +525,9 @@ function page(L, key, ver) {
 ${cfg.noindex ? `<meta name="robots" content="noindex">` : ""}
 <link rel="canonical" href="${cfg.baseUrl}${L.lang}/${file}">
 ${alt}
+<link rel="alternate" hreflang="x-default" href="${cfg.baseUrl}en/${file}">
+${counters()}
+${key === "index" ? business(L) : ""}
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.description)}">
@@ -554,14 +577,14 @@ ${contacts(L)}
     </div>
     <nav aria-label="${esc(L.footer.navTitle)}">
       <h2>${esc(L.footer.navTitle)}</h2>
-      ${nav("")}
+      ${nav("", true)}
     </nav>
     <div class="ftr-contact">
       <a href="${tel}">${esc(cfg.phoneDisplay)}</a>
       <div class="langs" role="group" aria-label="${esc(L.ui.langLabel)}">${langs}</div>
     </div>
   </div>
-  <div class="wrap ftr-base"><span>© ${new Date().getFullYear()} BST Phuket. ${esc(L.footer.rights)}</span></div>
+  <div class="wrap ftr-base"><span>© ${new Date().getFullYear()} BST Phuket. ${esc(L.footer.rights)}</span>${cfg.ga4Id || cfg.clarityId ? ` <span>${esc(L.footer.stats)}</span>` : ""}</div>
 </footer>
 <div class="dock" data-dock>
   <a class="btn btn-ghost" data-track="Contact" target="_blank" rel="noopener" href="${waLink(L.quiz.msgHead)}">${icon("whatsapp-logo")}<span>WhatsApp</span></a>
@@ -585,7 +608,7 @@ function gateway(ver) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BST Phuket — outdoor advertising in Phuket</title>
+<title>${esc(content.en.pages.index.title)}</title>
 <meta name="description" content="${esc(content.en.pages.index.description)}">
 ${cfg.noindex ? `<meta name="robots" content="noindex">` : ""}
 <meta property="og:title" content="BST Phuket">
@@ -643,6 +666,7 @@ if (!cfg.noindex) {
   writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
   writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${cfg.baseUrl}sitemap.xml\n`);
 }
+if (cfg.googleVerify) writeFileSync(path.join(OUT, cfg.googleVerify), `google-site-verification: ${cfg.googleVerify}`); // подтверждение для Search Console, не удалять
 writeFileSync(path.join(OUT, "index.html"), gateway(ver));
 
 let n = 0;

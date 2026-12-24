@@ -13,6 +13,9 @@ export default {
   mapEmbed: "https://www.openstreetmap.org/export/embed.html?bbox=98.305%2C7.822%2C98.372%2C7.872&layer=mapnik",
   mapLink: "", // ссылка на точку BST в Google Maps; пусто — ссылка скрыта
   metaPixelId: "", // пусто — пиксель Meta не загружается
+  ga4Id: "G-Q0PY91Y8R1", // Google Analytics 4, ресурс BST Phuket; пусто: счётчик не загружается
+  clarityId: "zxvuj96xhu", // Microsoft Clarity: записи визитов и тепловые карты
+  googleVerify: "googlea2a7fad05c45a1ca.html", // файл подтверждения Google Search Console
   assistUrl: "", // адрес сервера с нейросетью для помощника-бота; пусто — бот отвечает по готовым ответам
   noindex: false, // true — сайт закрыт от поисковиков (так было, пока это был показ заказчику)
   domain: "bst-ads.com", // свой домен: сборка кладёт его в docs/CNAME, по нему GitHub показывает сайт; пусто — адрес a1exxx.github.io

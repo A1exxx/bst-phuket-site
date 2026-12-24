@@ -18,7 +18,9 @@ export default {
       "print": "Print",
       "dynamic": "Dynamic advertising",
       "robots": "Advertising robots",
-      "branding": "Branding & design"
+      "branding": "Branding & design",
+      "metal": "Metalwork",
+      "repair": "Renovation"
     },
     "quote": "Get a quote",
     "quoteShort": "Quote",
@@ -97,6 +99,8 @@ export default {
       "robots": "Advertising robot",
       "dynamic": "Dynamic advertising",
       "branding": "Branding & design",
+      "metal": "Metalwork",
+      "repair": "Renovation",
       "other": "Not sure yet"
     },
     "q2": "Where will it go?",
@@ -132,14 +136,15 @@ export default {
     "mapOpen": "Open map"
   },
   "footer": {
-    "about": "Outdoor advertising manufacturer in Phuket: signs, channel letters, LED screens, print, dynamic advertising and advertising robots.",
+    "about": "Outdoor advertising manufacturer in Phuket: signs, channel letters, LED screens, print, advertising robots, metalwork and shop fit-out.",
     "navTitle": "Sections",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "stats": "This site collects visit statistics with Google Analytics and Microsoft Clarity."
   },
   "pages": {
     "index": {
-      "title": "BST Phuket | Signs & Outdoor Advertising in Phuket",
-      "description": "Signs, channel letters, light boxes, neon, LED screens, print and advertising robots in Phuket. Design, production and installation in one company in Chalong.",
+      "title": "Phuket Signs, Printing & Outdoor Advertising | BST Phuket",
+      "description": "Signs, channel letters, LED screens, banners, stickers and metalwork in Phuket. Design, production and installation by one company in Chalong.",
       "sections": [
         {
           "type": "hero",
@@ -172,7 +177,7 @@ export default {
           "type": "tiles",
           "id": "catalog",
           "h2": "What we {make}",
-          "lead": "Seven product lines. Each has options to fit the job and the budget.",
+          "lead": "Nine product lines. Each has options to fit the job and the budget.",
           "items": [
             {
               "k": "signs",
@@ -208,6 +213,16 @@ export default {
               "k": "branding",
               "title": "Branding & design",
               "text": "Brand identity, brand book, vehicle and product branding."
+            },
+            {
+              "k": "metal",
+              "title": "Metalwork",
+              "text": "Sign frames, awnings, gates, railings, stainless steel."
+            },
+            {
+              "k": "repair",
+              "title": "Renovation",
+              "text": "Shop and cafe fit-out, painting, electrical work, sign repair."
             }
           ]
         },
@@ -449,13 +464,13 @@ export default {
       ]
     },
     "signs": {
-      "title": "Signs in Phuket: Fascia, Rooftop, Indoor, Neon | BST",
-      "description": "Sign making and installation in Phuket: fascia, rooftop, indoor and neon signs, light boxes and billboards. Three options to fit your budget.",
+      "title": "Phuket Signs: Shop Signs, Neon, Light Boxes | BST",
+      "description": "Sign shop in Phuket: fascia, rooftop, indoor and neon signs, light boxes and billboards. Made and installed, with three options to fit your budget.",
       "sections": [
         {
           "type": "head",
           "k": "signs",
-          "h1": "Signs {for business} in Phuket",
+          "h1": "Shop signs {for business} in Phuket",
           "lead": "Fascia, rooftop, indoor and neon. We match the build to the location, viewing distance and budget."
         },
         {
@@ -712,8 +727,8 @@ export default {
       ]
     },
     "letters": {
-      "title": "Channel Letters in Phuket: Lighting, Materials, Prices | BST",
-      "description": "Channel letters and symbols, lit and unlit: face-lit, side-lit, halo-lit, pixel, RGB. PVC, acrylic, ACP, stainless steel, aluminium. Three budget levels.",
+      "title": "Channel Letters & 3D Letter Signs in Phuket | BST",
+      "description": "3D letters in stainless steel, aluminium, acrylic and PVC, lit or unlit. Materials chosen for the Phuket climate, with three budget levels.",
       "sections": [
         {
           "type": "head",
@@ -922,8 +937,8 @@ export default {
       ]
     },
     "led": {
-      "title": "LED Screens in Phuket: Indoor, Outdoor, Custom | BST",
-      "description": "LED screens for indoors and outdoors: P1 to P10 pixel pitch modules, controllers and parts. Facade, window and spherical screens, plus LED fans.",
+      "title": "LED Screens in Phuket: Indoor and Outdoor | BST",
+      "description": "Advertising LED screens in Phuket: outdoor, indoor, window and custom shapes. Pixel pitch from P1 to P10, matched to your location.",
       "sections": [
         {
           "type": "head",
@@ -1039,13 +1054,13 @@ export default {
       ]
     },
     "print": {
-      "title": "Large-Format and UV Print in Phuket | BST",
-      "description": "UV and standard print on banner, film and rigid materials. Backlit banners, perforated window film, vehicle vinyl and lamination.",
+      "title": "Printing in Phuket: Banners, Stickers, Car Wrap | BST",
+      "description": "Large-format and UV printing in Phuket: vinyl banners, stickers, window film, car wrap vinyl and lamination. We can prepare your artwork.",
       "sections": [
         {
           "type": "head",
           "k": "print",
-          "h1": "Print: {banners, films}, vinyl",
+          "h1": "Printing in Phuket: {banners, stickers}, vinyl",
           "lead": "Full-colour print for signs, shop windows, vehicles and interiors. We'll recommend the material for the job and the service life you need."
         },
         {
@@ -1141,7 +1156,7 @@ export default {
       ]
     },
     "dynamic": {
-      "title": "Dynamic Advertising in Phuket: Projectors, Holograms, LED | BST",
+      "title": "Dynamic Advertising in Phuket: Projectors, Holograms | BST",
       "description": "Dynamic advertising: advertising robots, LED screens, gobo and laser projectors, holographic screens, LED fans, moving and mobile structures.",
       "sections": [
         {
@@ -1427,13 +1442,13 @@ export default {
       ]
     },
     "branding": {
-      "title": "Branding and Outdoor Ad Design in Phuket | BST",
-      "description": "Complete business branding: exterior and interior, brand book, branding for products, vehicles and accessories. Sign design and print file preparation.",
+      "title": "Logo Design, Sign Design & Car Branding in Phuket | BST",
+      "description": "Logo and brand identity, sign design, branding for cars, bikes and products in Phuket. Print file preparation included.",
       "sections": [
         {
           "type": "head",
           "k": "branding",
-          "h1": "Branding {and design}",
+          "h1": "Logo design {and branding} in Phuket",
           "lead": "So that the sign, shop window, car and packaging look like one company."
         },
         {
@@ -1482,6 +1497,216 @@ export default {
             {
               "t": "Custom design",
               "d": "We'll draw a sign for your facade and show how it will look on a photo of your building."
+            }
+          ]
+        }
+      ]
+    },
+    "metal": {
+      "title": "Metalwork in Phuket: Awnings, Steel Frames, Gates | BST",
+      "description": "Metal fabrication in Phuket: steel frames for signs and billboards, awnings, gates, railings, stainless steel and aluminium made to size.",
+      "sections": [
+        {
+          "type": "head",
+          "k": "metal",
+          "h1": "Metalwork {in Phuket}",
+          "lead": "Sign frames, awnings, gates and railings. Steel, stainless steel and aluminium made to your size."
+        },
+        {
+          "type": "list",
+          "id": "frames",
+          "tab": "For signs",
+          "tone": "paper",
+          "h2": "Steel frames {for signs}",
+          "lead": "A sign is only as solid as its frame, so we make them together.",
+          "items": [
+            {
+              "t": "Frames for fascia signs",
+              "d": "For channel letters, light boxes and composite panels.",
+              "href": "signs.html"
+            },
+            {
+              "t": "Rooftop structures and billboards",
+              "d": "Supports and trusses for large areas. Size and fixings are worked out for the location."
+            },
+            {
+              "t": "Posts and wayfinding",
+              "d": "Free-standing structures by the entrance, car park or road."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "id": "awnings",
+          "tab": "Awnings",
+          "tone": "paper",
+          "h2": "Awnings {and roofs}",
+          "lead": "Cover from sun and downpours above an entrance, terrace or car park.",
+          "items": [
+            {
+              "t": "Entrance awning",
+              "d": "Can be combined with your sign and its lighting."
+            },
+            {
+              "t": "Metal sheet roof",
+              "d": "Steel frame with light roofing for terraces, storage and parking."
+            },
+            {
+              "t": "Fabric awning",
+              "d": "A frame with a canopy that can carry your logo.",
+              "href": "print.html"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "id": "metalwork",
+          "tab": "Custom metal",
+          "tone": "paper",
+          "h2": "Welding, {stainless steel}, aluminium",
+          "lead": "Made to size or from your sketch.",
+          "items": [
+            {
+              "t": "Gates",
+              "d": "Swing and sliding, made to fit the opening."
+            },
+            {
+              "t": "Railings and fences",
+              "d": "For stairs, balconies and terraces."
+            },
+            {
+              "t": "Stainless steel items",
+              "d": "For damp places and by the sea, where ordinary steel rusts quickly."
+            },
+            {
+              "t": "Aluminium frames and profiles",
+              "d": "Light structures for shop windows and interiors."
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "id": "faq",
+          "tab": "FAQ",
+          "tone": "paper",
+          "h2": "Common {questions}",
+          "items": [
+            {
+              "q": "How much does metalwork cost?",
+              "a": "It depends on size, metal and installation. Send a photo of the place and rough dimensions and we will quote."
+            },
+            {
+              "q": "Which metal is best near the sea?",
+              "a": "Salt speeds up rust. The usual choice is between stainless steel, aluminium and coated steel, depending on load and budget."
+            },
+            {
+              "q": "Can you make an awning together with a sign?",
+              "a": "Yes, and it is easier that way: the frame and wiring are planned once."
+            }
+          ]
+        }
+      ]
+    },
+    "repair": {
+      "title": "Shop Renovation & Fit-Out in Phuket | BST",
+      "description": "Renovation in Phuket for shops, cafes and offices: fit-out, painting, electrical work, partitions, sign and lighting repair.",
+      "sections": [
+        {
+          "type": "head",
+          "k": "repair",
+          "h1": "Renovation and fit-out {in Phuket}",
+          "lead": "We get your place ready to open: finishing, lighting, shopfront and sign in one order."
+        },
+        {
+          "type": "list",
+          "id": "shopfit",
+          "tab": "For business",
+          "tone": "paper",
+          "h2": "Shop and cafe {fit-out}",
+          "lead": "Interior and sign in one style.",
+          "items": [
+            {
+              "t": "Sales area",
+              "d": "Walls, counters, displays and indoor wayfinding."
+            },
+            {
+              "t": "Shopfront and entrance",
+              "d": "A refreshed facade together with the sign and awning.",
+              "href": "metal.html"
+            },
+            {
+              "t": "Wall graphics",
+              "d": "Printed film, logos and lettering indoors.",
+              "href": "print.html"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "id": "works",
+          "tab": "Types of work",
+          "tone": "paper",
+          "h2": "Renovation {work}",
+          "lead": "We agree the scope after seeing the place.",
+          "items": [
+            {
+              "t": "Painting",
+              "d": "Walls, ceilings, facades and metal."
+            },
+            {
+              "t": "Electrical work and lighting",
+              "d": "Wiring and light for the room, shop window and sign."
+            },
+            {
+              "t": "Partitions and ceilings",
+              "d": "Divide a room, hide services, set off an area."
+            },
+            {
+              "t": "Refreshing a rented unit",
+              "d": "Repairs after the previous tenant and preparation for opening."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "id": "signfix",
+          "tab": "Sign repair",
+          "tone": "paper",
+          "h2": "Sign {repair}",
+          "lead": "Lighting gone or film faded? You may not need a new sign.",
+          "items": [
+            {
+              "t": "Lighting replacement",
+              "d": "LEDs, power supplies and wiring."
+            },
+            {
+              "t": "New film or banner",
+              "d": "A new image on the existing frame."
+            },
+            {
+              "t": "Fixings and frame",
+              "d": "Checking, reinforcing and replacing rusted parts."
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "id": "faq",
+          "tab": "FAQ",
+          "tone": "paper",
+          "h2": "Common {questions}",
+          "items": [
+            {
+              "q": "How much does renovation cost?",
+              "a": "It depends on the area and the scope. Send photos and dimensions for a rough figure. The exact quote follows a visit."
+            },
+            {
+              "q": "Can I order renovation and a sign together?",
+              "a": "Yes. Wiring and fixings for the sign are then prepared before finishing, so the wall is not opened twice."
+            },
+            {
+              "q": "Can you repair a sign made by someone else?",
+              "a": "Send us a photo. We will see what can be fixed and tell you whether repair makes sense."
             }
           ]
         }

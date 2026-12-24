@@ -10,7 +10,8 @@
   // --- Счётчики рекламы: работают, только если на странице подключён пиксель или gtag ---
   function track(name, data) {
     if (window.fbq) window.fbq("track", name, data);
-    if (window.gtag) window.gtag("event", name, data);
+    if (window.gtag) window.gtag("event", { Lead: "generate_lead", Contact: "contact" }[name] || name, data);
+    if (window.clarity) window.clarity("event", name);
   }
   if (B.pixel) {
     const f = (window.fbq = function () { f.queue.push(arguments); });
